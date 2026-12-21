@@ -1,0 +1,25 @@
+@use "variables" as *;
+
+// White rounded box used everywhere
+@mixin card-box {
+  background-color: $white;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  padding: 20px;
+}
+
+// Flex row that pushes left and right items apart
+@mixin flex-between {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+// Responsive rule for tablet & desktop screens
+@mixin desktop {
+  @media (min-width: 768px) {
+    @content;
+  }
+}

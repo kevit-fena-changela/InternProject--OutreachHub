@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutreachHub — Contact Form</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="home.html">
+        <span class="brand-icon">➤</span>
+        <span>OutreachHub</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a class="active" href="contacts.html">Contacts</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="workspace-tag">Workspace: TechCorp</span>
+        <a class="logout-link" href="login.html">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <h1>Create or Update Contact</h1>
+      <p class="muted">Phone number is the primary identifier for every contact.</p>
+
+      <!-- Goes to contact-detail.html after saving -->
+      <form action="contact-detail.html" method="get">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Asha Patel" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="e.g. +91 98765 43210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tags">Tags (comma separated)</label>
+          <input id="tags" name="tags" type="text" placeholder="e.g. vip, onboarding">
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn" type="submit">Save Contact</button>
+          <a class="btn btn-outline" href="contacts.html">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

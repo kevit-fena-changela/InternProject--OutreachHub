@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-label="OutreachHub Workspace Banner">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f7fb" />
+      <stop offset="100%" stop-color="#e8eefc" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="400" height="160" rx="12" fill="url(#bg-grad)" stroke="#dbe2ec" stroke-width="1.5" />
+
+  
+  <circle cx="330" cy="30" r="68" fill="#1d4ed8" fill-opacity="0.06" />
+  <circle cx="330" cy="30" r="42" fill="#1d4ed8" fill-opacity="0.08" />
+
+  
+  <g transform="translate(28, 42)">
+    <rect width="76" height="76" rx="16" fill="url(#accent-grad)" />
+    
+    <path d="M26 50 A18 18 0 0 1 50 26" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.45" />
+    <path d="M33 50 A11 11 0 0 1 50 33" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.75" />
+    
+    <path d="M22 39 L54 24 L42 54 L36 42 Z" fill="#ffffff" />
+  </g>
+
+  
+  <text x="122" y="74" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif" font-size="24" font-weight="700" fill="#162032" letter-spacing="-0.4">
+    OutreachHub
+  </text>
+  <text x="122" y="96" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif" font-size="12.5" font-weight="500" fill="#5a677d">
+    Contacts · Templates · Targeted Campaigns
+  </text>
+
+  
+  <g transform="translate(122, 110)">
+    <rect width="62" height="20" rx="10" fill="#1d4ed8" fill-opacity="0.12" />
+    <circle cx="12" cy="10" r="3" fill="#1d4ed8" />
+    <text x="20" y="13.5" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1d4ed8">Active</text>
+
+    <rect x="70" width="84" height="20" rx="10" fill="#ffffff" stroke="#dbe2ec" stroke-width="1" />
+    <text x="82" y="13.5" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#5a677d">Workspace</text>
+  </g>
+</svg>

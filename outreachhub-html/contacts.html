@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutreachHub — Contacts</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar (Active on Contacts) -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="home.html">
+        <span class="brand-icon">➤</span>
+        <span>OutreachHub</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a class="active" href="contacts.html">Contacts</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="workspace-tag">Workspace: TechCorp</span>
+        <a class="logout-link" href="login.html">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="page-top">
+        <div>
+          <h1>Contacts</h1>
+          <p class="muted">Manage your workspace contacts and tags.</p>
+        </div>
+        <a class="btn" href="contact-form.html">+ Create Contact</a>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone Number</th>
+              <th>Tags</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Asha Patel</strong></td>
+              <td>+91 98765 43210</td>
+              <td>
+                <span class="tag">vip</span>
+                <span class="tag">onboarding</span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <a class="btn btn-outline btn-small" href="contact-detail.html">View</a>
+                  <a class="btn btn-outline btn-small" href="contact-form.html">Edit</a>
+                  <a class="btn btn-outline btn-small" href="contacts.html">Delete</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Rohan Mehta</strong></td>
+              <td>+91 98111 22334</td>
+              <td>
+                <span class="tag">trial-users</span>
+                <span class="tag">newsletter</span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <a class="btn btn-outline btn-small" href="contact-detail.html">View</a>
+                  <a class="btn btn-outline btn-small" href="contact-form.html">Edit</a>
+                  <a class="btn btn-outline btn-small" href="contacts.html">Delete</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <a class="btn btn-outline btn-small" href="contacts.html?page=1">Previous</a>
+        <span class="muted">Page 1 of 5</span>
+        <a class="btn btn-outline btn-small" href="contacts.html?page=2">Next</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

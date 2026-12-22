@@ -29,11 +29,10 @@
 
   <main class="container">
     <section class="card form-card">
-      <h1>Create or Update Contact</h1>
+      <h1 id="form-title">Create Contact</h1>
       <p class="muted">Phone number is the primary identifier for every contact.</p>
 
-      <!-- Goes to contact-detail.html after saving -->
-      <form action="contact-detail.html" method="get">
+      <form id="contact-form">
         <div class="form-group">
           <label for="name">Full Name</label>
           <input id="name" name="name" type="text" placeholder="e.g. Asha Patel" required>
@@ -45,17 +44,25 @@
         </div>
 
         <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="e.g. asha@company.com">
+        </div>
+
+        <div class="form-group">
           <label for="tags">Tags (comma separated)</label>
           <input id="tags" name="tags" type="text" placeholder="e.g. vip, onboarding">
         </div>
 
         <div class="action-buttons">
-          <button class="btn" type="submit">Save Contact</button>
+          <button class="btn" type="submit" id="save-btn">Save Contact</button>
           <a class="btn btn-outline" href="contacts.html">Cancel</a>
         </div>
       </form>
     </section>
   </main>
 
+  <script src="js/config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/contact-form.js"></script>
 </body>
 </html>

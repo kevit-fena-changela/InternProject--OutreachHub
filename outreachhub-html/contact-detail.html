@@ -34,30 +34,35 @@
       <div class="details-list">
         <div class="detail-item">
           <span class="detail-label">Full Name</span>
-          <p>Asha Patel</p>
+          <p id="detail-name">Loading...</p>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Phone Number</span>
-          <p>+91 98765 43210</p>
+          <p id="detail-phone">Loading...</p>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Email</span>
+          <p id="detail-email">Loading...</p>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Tags</span>
-          <p>
-            <span class="tag">vip</span>
-            <span class="tag">onboarding</span>
-          </p>
+          <p id="detail-tags"><span class="tag">general</span></p>
         </div>
       </div>
 
       <div class="action-buttons">
-        <a class="btn" href="contact-form.html">Update Contact</a>
-        <a class="btn btn-outline" href="contacts.html">Delete Contact</a>
+        <a class="btn" id="edit-btn" href="contact-form.html">Update Contact</a>
+        <button class="btn btn-outline" id="delete-btn" type="button">Delete Contact</button>
         <a class="btn btn-outline" href="contacts.html">Back to Contacts</a>
       </div>
     </section>
   </main>
 
+  <script src="js/config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/contact-detail.js"></script>
 </body>
 </html>

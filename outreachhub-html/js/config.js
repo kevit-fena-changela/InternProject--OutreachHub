@@ -1,28 +1,36 @@
-// 1. Base API URL
-const API_URL = "https://jsonplaceholder.typicode.com/users";
+const API_BASE_URL = "http://127.0.0.1:8000/api";
 
-// 2. Get saved token from browser storage
+// Helper to get the saved JWT token
 function getToken() {
   return localStorage.getItem("token");
 }
 
-// 3. Get saved user role ("Editor" or "Viewer")
-function getUserRole() {
-  return localStorage.getItem("role") || "Viewer";
+// Helper to get the logged-in user object (name, role, workspaceName)
+function getCurrentUser() {
+  const raw = localStorage.getItem("user");
+  return raw ? JSON.parse(raw) : null;
 }
 
-// 4. Protect pages: if user is not logged in, send them to login.html
-function checkAuth() {
+// Helper for authenticated API calls
+async function apiFetch(endpoint, options = {}) {
   const token = getToken();
-  if (!token) {
-    window.location.href = "login.html";
-  }
-}
-
-// 5. Common headers for API requests (includes JWT token)
-function getAuthHeaders() {
-  return {
+  const headers = {
     "Content-Type": "application/json",
-    "Authorization": "Bearer " + getToken()
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(options.headers || {})
   };
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers
+  });
+
+  // If token expired or missing, redirect to login
+  if (response.status === 401) {
+    localStorage.clear();
+    window.location.href = "login.html";
+    return null;
+  }
+
+  return response;
 }

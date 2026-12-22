@@ -1,4 +1,4 @@
-// 1. Read the contact ID from the URL (e.g. contact-detail.html?id=3)
+// 1. Read the contact ID from the URL (e.g. contact-detail.html?id=67a1...)
 const params = new URLSearchParams(window.location.search);
 const contactId = params.get("id");
 
@@ -15,7 +15,8 @@ const editBtn = document.getElementById("edit-btn");
 const deleteBtn = document.getElementById("delete-btn");
 
 // 3. Role check: hide Update & Delete buttons for Viewers
-const role = getUserRole();
+const user = getCurrentUser();
+const role = user ? user.role : "Viewer";
 if (role === "Viewer") {
   editBtn.style.display = "none";
   deleteBtn.style.display = "none";
@@ -24,17 +25,22 @@ if (role === "Viewer") {
   editBtn.href = "contact-form.html?id=" + contactId;
 }
 
-// 4. Fetch this single contact from the API
+// 4. Fetch this single contact from the real backend API
 async function loadContactDetails() {
   try {
-    const response = await fetch(API_URL + "/" + contactId, {
-      headers: getAuthHeaders()
-    });
+    const response = await apiFetch("/contacts/" + contactId);
+    if (!response) return; // Redirected to login if 401
+
+    if (!response.ok) {
+      nameEl.textContent = "Contact not found.";
+      return;
+    }
+
     const contact = await response.json();
 
-    nameEl.textContent = contact.name;
-    phoneEl.textContent = contact.phone;
-    emailEl.textContent = contact.email;
+    nameEl.textContent = contact.name || "";
+    phoneEl.textContent = contact.phone || "";
+    emailEl.textContent = contact.email || "—";
   } catch (error) {
     console.error("Error loading contact:", error);
     nameEl.textContent = "Failed to load contact.";
@@ -47,10 +53,13 @@ deleteBtn.addEventListener("click", async function () {
   if (!confirmed) return;
 
   try {
-    await fetch(API_URL + "/" + contactId, {
-      method: "DELETE",
-      headers: getAuthHeaders()
+    const response = await apiFetch("/contacts/" + contactId, {
+      method: "DELETE"
     });
+    if (!response || !response.ok) {
+      alert("Could not delete contact.");
+      return;
+    }
 
     alert("Contact deleted!");
     // Navigate back to the list page after deleting

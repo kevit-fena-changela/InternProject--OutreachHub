@@ -1,5 +1,6 @@
 // 1. Role check: Viewers cannot open the Create/Edit form
-if (getUserRole() === "Viewer") {
+const user = getCurrentUser();
+if (!user || user.role === "Viewer") {
   alert("Viewers do not have permission to create or edit contacts.");
   window.location.href = "contacts.html";
 }
@@ -21,15 +22,20 @@ async function loadContactForEdit() {
   formTitle.textContent = "Update Contact";
 
   try {
-    const response = await fetch(API_URL + "/" + contactId, {
-      headers: getAuthHeaders()
-    });
+    const response = await apiFetch("/contacts/" + contactId);
+    if (!response) return; // Redirected to login if 401
+
+    if (!response.ok) {
+      alert("Could not load contact details.");
+      return;
+    }
+
     const contact = await response.json();
 
     nameInput.value = contact.name || "";
     phoneInput.value = contact.phone || "";
     emailInput.value = contact.email || "";
-    tagsInput.value = "general";
+    tagsInput.value = contact.tags ? contact.tags.join(", ") : "";
   } catch (error) {
     console.error("Error loading contact:", error);
     alert("Could not load contact details.");
@@ -44,34 +50,40 @@ if (contactId) {
 contactForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
+  // Convert comma-separated tags (e.g. "vip, lead") into an array for MongoDB
+  const tagsArray = tagsInput.value
+    .split(",")
+    .map((t) => t.trim())
+    .filter((t) => t.length > 0);
+
   const contactData = {
-    name: nameInput.value,
-    phone: phoneInput.value,
-    email: emailInput.value,
-    tags: tagsInput.value
+    name: nameInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    email: emailInput.value.trim(),
+    tags: tagsArray
   };
 
   try {
-    let url = API_URL;
-    let method = "POST";
+    const endpoint = contactId ? "/contacts/" + contactId : "/contacts";
+    const method = contactId ? "PUT" : "POST";
 
-    if (contactId) {
-      url = API_URL + "/" + contactId;
-      method = "PUT";
-    }
-
-    const response = await fetch(url, {
+    const response = await apiFetch(endpoint, {
       method: method,
-      headers: getAuthHeaders(),
       body: JSON.stringify(contactData)
     });
+    if (!response) return;
 
     const savedContact = await response.json();
 
+    if (!response.ok) {
+      alert(savedContact.message || "Could not save contact.");
+      return;
+    }
+
     alert(contactId ? "Contact updated!" : "Contact created!");
 
-    // Go to the details page after saving
-    const nextId = contactId || savedContact.id;
+    // Go to the details page after saving (MongoDB uses _id)
+    const nextId = contactId || savedContact._id;
     window.location.href = "contact-detail.html?id=" + nextId;
   } catch (error) {
     console.error("Error saving contact:", error);

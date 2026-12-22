@@ -1,6 +1,6 @@
 // 1. Setup variables for pagination
 let currentPage = 1;
-const limit = 5; // Show 5 contacts per page
+const limit = 5;
 let allContacts = [];
 
 // 2. Get HTML elements
@@ -11,21 +11,22 @@ const nextBtn = document.getElementById("next-btn");
 const pageInfo = document.getElementById("page-info");
 
 // 3. Check user role: hide Create button if user is a Viewer
-const role = getUserRole();
+const user = getCurrentUser();
+const role = user ? user.role : "Viewer";
 if (role === "Viewer" && createBtn) {
   createBtn.style.display = "none";
 }
 
-// 4. Fetch contacts from the API
+// 4. Fetch contacts from the real backend API
 async function loadContacts() {
   try {
-    const response = await fetch(API_URL, {
-      headers: getAuthHeaders()
-    });
+    const response = await apiFetch("/contacts?limit=100");
+    if (!response) return; // Redirected to login if 401
+
     const data = await response.json();
 
-    // Sort contacts alphabetically by name (A to Z)
-    allContacts = data.sort(function (a, b) {
+    // Backend returns { contacts, total, page }
+    allContacts = (data.contacts || []).sort(function (a, b) {
       return a.name.localeCompare(b.name);
     });
 
@@ -38,12 +39,12 @@ async function loadContacts() {
 
 // 5. Display only the current page's contacts in the table
 function showPage() {
-  tableBody.innerHTML = ""; // Clear old rows
+  tableBody.innerHTML = "";
 
   const start = (currentPage - 1) * limit;
   const end = start + limit;
   const pageContacts = allContacts.slice(start, end);
-  const totalPages = Math.ceil(allContacts.length / limit);
+  const totalPages = Math.ceil(allContacts.length / limit) || 1;
 
   pageContacts.forEach(function (contact) {
     const row = document.createElement("tr");
@@ -52,18 +53,24 @@ function showPage() {
     let editorButtons = "";
     if (role === "Editor") {
       editorButtons = `
-        <a class="btn btn-outline btn-small" href="contact-form.html?id=${contact.id}">Edit</a>
-        <button class="btn btn-outline btn-small" onclick="deleteContact(${contact.id})">Delete</button>
+        <a class="btn btn-outline btn-small" href="contact-form.html?id=${contact._id}">Edit</a>
+        <button class="btn btn-outline btn-small" onclick="deleteContact('${contact._id}')">Delete</button>
       `;
     }
+
+    // Show real tags from MongoDB (or "general" if none)
+    const tagsHtml =
+      contact.tags && contact.tags.length > 0
+        ? contact.tags.map((t) => `<span class="tag">${t}</span>`).join(" ")
+        : `<span class="tag">general</span>`;
 
     row.innerHTML = `
       <td><strong>${contact.name}</strong></td>
       <td>${contact.phone}</td>
-      <td><span class="tag">general</span></td>
+      <td>${tagsHtml}</td>
       <td>
         <div class="action-buttons">
-          <a class="btn btn-outline btn-small" href="contact-detail.html?id=${contact.id}">View</a>
+          <a class="btn btn-outline btn-small" href="contact-detail.html?id=${contact._id}">View</a>
           ${editorButtons}
         </div>
       </td>
@@ -84,14 +91,17 @@ async function deleteContact(id) {
   if (!confirmed) return;
 
   try {
-    await fetch(API_URL + "/" + id, {
-      method: "DELETE",
-      headers: getAuthHeaders()
+    const response = await apiFetch("/contacts/" + id, {
+      method: "DELETE"
     });
+    if (!response || !response.ok) {
+      alert("Could not delete contact.");
+      return;
+    }
 
     // Remove the deleted contact from our list and refresh the table
     allContacts = allContacts.filter(function (c) {
-      return c.id !== id;
+      return c._id !== id;
     });
 
     alert("Contact deleted!");
@@ -111,7 +121,7 @@ prevBtn.addEventListener("click", function () {
 });
 
 nextBtn.addEventListener("click", function () {
-  const totalPages = Math.ceil(allContacts.length / limit);
+  const totalPages = Math.ceil(allContacts.length / limit) || 1;
   if (currentPage < totalPages) {
     currentPage++;
     showPage();

@@ -1,20 +1,33 @@
-const loginForm = document.getElementById("login-form");
+const loginForm = document.querySelector("form");
 
-loginForm.addEventListener("submit", function (event) {
+loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+  const email = document.querySelector('input[type="email"]').value.trim();
+  const password = document.querySelector('input[type="password"]').value;
 
-  if (!email || !password) {
-    alert("Please enter both email and password.");
-    return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.message || "Login failed");
+      return;
+    }
+
+    // Save real JWT token + user info
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    // Redirect to contacts page
+    window.location.href = "contacts.html";
+  } catch (err) {
+    console.error("Login error:", err);
+    alert("Could not connect to server. Is node server.js running?");
   }
-
-  // Save demo JWT token and default role in localStorage
-  localStorage.setItem("token", "demo-jwt-token-12345");
-  localStorage.setItem("userEmail", email);
-  localStorage.setItem("role", "Editor");
-
-  window.location.href = "home.html";
 });
